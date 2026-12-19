@@ -1,4 +1,4 @@
-# tools
+# embedded-tools
 
 Build and test tooling shared by the C libraries `pl`, `serial` and `modbus`: the
 cross-compile toolchain files, and the support code and runners that let a library's
@@ -14,7 +14,7 @@ targets/<target>/   support code linked into every test program for that target
 
 ## Use
 
-A library takes this repository as a git submodule (`external/tools`) and points a CMake
+A library takes this repository as a git submodule (`external/embedded-tools`) and points a CMake
 preset at a file in `cmake/toolchains/` (compile only) or `cmake/targets/` (build and run the
 tests). A target file sets `CMAKE_CROSSCOMPILING_EMULATOR`, so `ctest` runs each test program
 on the target and reads its exit status, and it defines the target `tools::test_support`,
