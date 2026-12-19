@@ -1,6 +1,6 @@
 /**
  * @file  support.c
- * @brief Output and exit for test programs on the ATmega128A, run in simavr.
+ * @brief Output and exit for test programs on an AVR in simavr (cmake/targets/avr-sim.cmake).
  *
  * stdout and stderr go to USART0, whose output simavr prints. The link wraps main
  * (-Wl,--wrap=main): the program's status goes out as a last line, "[status N]", and the CPU then
@@ -9,9 +9,10 @@
  * defines __ASSERT_USE_STDERR) and calls abort(), wrapped to end with status 134, as a host shell
  * reports an abort.
  *
- * Registers: ATmega128A datasheet 8151J, sections 25.11.1 to 25.11.3 (UDRn, UCSRnA, UCSRnB) and
- * 14.9.1 (MCUCR, sleep enable). The baud rate is not set: simavr does not time the USART, and a run
- * on hardware would need it.
+ * Only what the ATmega128A and the simulated ATmega1284P share is used: USART0 and sleep. Registers:
+ * ATmega128A datasheet 8151J, sections 25.11.1 to 25.11.3 (UDRn, UCSRnA, UCSRnB) and 14.9.1
+ * (MCUCR, sleep enable). The baud rate is not set: simavr does not time the USART, and a run on
+ * hardware would need it.
  */
 #include <avr/interrupt.h>
 #include <avr/io.h>

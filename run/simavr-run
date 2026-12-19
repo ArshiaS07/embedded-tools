@@ -5,7 +5,7 @@ Usage: simavr-run --mcu <core> --freq <hz> [--timeout <seconds>] <program.elf>
 
 simavr prints what the program writes to USART0 and stops when the program sleeps with
 interrupts off, but its own exit status does not carry the program's. The program's support
-code (targets/atmega128/support.c) prints a last line "[status N]". This script passes the
+code (targets/avr-sim/support.c) prints a last line "[status N]". This script passes the
 output through and exits with N, or with 125 when no status line came: a crash, or a hang
 stopped by the timeout.
 """
