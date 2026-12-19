@@ -19,5 +19,8 @@ set(CMAKE_C_FLAGS_INIT "-mmcu=atmega1284p")
 # Runs after each project() call and defines tools::test_support (avr-sim-support.cmake).
 set(CMAKE_PROJECT_INCLUDE ${CMAKE_CURRENT_LIST_DIR}/avr-sim-support.cmake)
 
+# The simulated clock, in Hz; the test support code gets it as F_CPU (avr-sim-support.cmake).
+set(TOOLS_AVR_SIM_F_CPU 16000000)
+
 set(CMAKE_CROSSCOMPILING_EMULATOR
-    ${CMAKE_CURRENT_LIST_DIR}/../../run/simavr-run --mcu atmega1284p --freq 16000000)
+    ${CMAKE_CURRENT_LIST_DIR}/../../run/simavr-run --mcu atmega1284p --freq ${TOOLS_AVR_SIM_F_CPU})
