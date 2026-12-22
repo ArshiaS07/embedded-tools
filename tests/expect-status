@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Run a command and succeed only if it exits with the expected status.
+
+Usage: expect-status <status> <command> [<argument>...]
+"""
+
+import subprocess
+import sys
+
+expected = int(sys.argv[1])
+status = subprocess.run(sys.argv[2:]).returncode
+if status != expected:
+    sys.exit(f"expect-status: expected {expected}, got {status}")

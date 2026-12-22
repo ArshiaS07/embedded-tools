@@ -1,0 +1,54 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "avr-sim",
+      "displayName": "AVR in simavr, tests run in simulation",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/cmake/targets/avr-sim.cmake"
+    },
+    {
+      "name": "stm32f407",
+      "displayName": "STM32F407, build only; ctest runs the tests on a board",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/cmake/targets/stm32f407.cmake"
+    }
+  ],
+  "buildPresets": [
+    { "name": "avr-sim", "configurePreset": "avr-sim" },
+    { "name": "stm32f407", "configurePreset": "stm32f407" }
+  ],
+  "testPresets": [
+    {
+      "name": "avr-sim",
+      "configurePreset": "avr-sim",
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error", "timeout": 60 }
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "avr-sim",
+      "steps": [
+        { "type": "configure", "name": "avr-sim" },
+        { "type": "build", "name": "avr-sim" },
+        { "type": "test", "name": "avr-sim" }
+      ]
+    },
+    {
+      "name": "stm32f407",
+      "steps": [
+        { "type": "configure", "name": "stm32f407" },
+        { "type": "build", "name": "stm32f407" }
+      ]
+    }
+  ]
+}
