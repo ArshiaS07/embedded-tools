@@ -9,6 +9,7 @@ function(tools_add_outcome name status)
 endfunction()
 
 tools_add_outcome(outcome_pass 0)
+tools_add_outcome(tick_and_atomic 0)
 
 if(CMAKE_SYSTEM_PROCESSOR STREQUAL "avr")
     tools_add_outcome(outcome_fail 3)

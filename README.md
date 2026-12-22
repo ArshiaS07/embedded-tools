@@ -24,7 +24,7 @@ which the library's test helper links into every test program when it exists.
 ## Test
 
 The tests check that a test program's pass, failure, failed assert or hang on a target reaches
-CTest as what it was:
+CTest as what it was, and that the test interrupt and the AVR atomics work:
 
 ```sh
 cmake --workflow --preset avr-sim      # in simavr
